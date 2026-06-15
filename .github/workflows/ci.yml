@@ -31,7 +31,7 @@ jobs:
         run: |
           node index.js &
           sleep 3
-          curl -f http://localhost:3030/health
+          curl -f http://localhost:3000/health
           kill %1
         working-directory: app
 
@@ -51,7 +51,7 @@ jobs:
         run: |
           docker run -d -p 3000:3000 --name test_app devops-demo-app:${{ github.sha }}
           sleep 5
-          curl -f http://localhost:3030/health
+          curl -f http://localhost:3000/health
           docker stop test_app
 
   # ── ÉTAPE 5 du schéma : Deploy CD ─────────────────────────────
@@ -65,10 +65,11 @@ jobs:
 
       - name: "Déploiement via Docker Compose"
         run: |
-          # Lance l'app + ses dépendances (sans Prometheus/Grafana pour aller vite)
+          # Sur le runner GitHub, pas de conflit de port, on utilise 3000 directement
+          sed -i 's/3030:3000/3000:3000/' docker-compose.yml
           docker compose up -d app
           sleep 8
           docker compose ps
-          curl -f http://localhost:3030/health
+          curl -f http://localhost:3000/health
           echo "✅ Déploiement réussi — app en ligne"
           docker compose down
