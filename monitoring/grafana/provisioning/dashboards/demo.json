@@ -1,0 +1,52 @@
+{
+  "title": "DevOps Pipeline — Demo",
+  "uid": "devops-demo",
+  "version": 1,
+  "schemaVersion": 36,
+  "refresh": "15s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Visites totales",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "targets": [{
+        "expr": "sum(demo_page_visits_total)",
+        "datasource": "Prometheus"
+      }],
+      "options": { "colorMode": "background" }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Uptime (secondes)",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "targets": [{
+        "expr": "process_uptime_seconds",
+        "datasource": "Prometheus"
+      }]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Utilisation mémoire (bytes)",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "targets": [{
+        "expr": "process_resident_memory_bytes",
+        "legendFormat": "RAM utilisée",
+        "datasource": "Prometheus"
+      }]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Visites par page (taux/min)",
+      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 8 },
+      "targets": [{
+        "expr": "rate(demo_page_visits_total[1m])",
+        "legendFormat": "Page : {{page}}",
+        "datasource": "Prometheus"
+      }]
+    }
+  ]
+}

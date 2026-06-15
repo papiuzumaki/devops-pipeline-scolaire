@@ -1,0 +1,51 @@
+services:
+
+  # ── 1. Notre application ────────────────────────────────────────
+  app:
+    build: .
+    container_name: devops_app
+    restart: unless-stopped
+    ports:
+      - "3030:3000"
+    networks:
+      - devops_net
+
+  # ── 2. Prometheus — collecte les métriques ──────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: devops_prometheus
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9091:9090"
+    networks:
+      - devops_net
+
+  # ── 3. Grafana — tableau de bord visuel ─────────────────────────
+  grafana:
+    image: grafana/grafana:latest
+    container_name: devops_grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin123
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "3031:3000"
+    depends_on:
+      - prometheus
+    networks:
+      - devops_net
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  devops_net:
+    driver: bridge
