@@ -31,7 +31,7 @@ jobs:
         run: |
           node index.js &
           sleep 3
-          curl -f http://localhost:3000/health
+          curl -f http://localhost:3030/health
           kill %1
         working-directory: app
 
@@ -51,7 +51,7 @@ jobs:
         run: |
           docker run -d -p 3000:3000 --name test_app devops-demo-app:${{ github.sha }}
           sleep 5
-          curl -f http://localhost:3000/health
+          curl -f http://localhost:3030/health
           docker stop test_app
 
   # ── ÉTAPE 5 du schéma : Deploy CD ─────────────────────────────
@@ -69,6 +69,6 @@ jobs:
           docker compose up -d app
           sleep 8
           docker compose ps
-          curl -f http://localhost:3000/health
+          curl -f http://localhost:3030/health
           echo "✅ Déploiement réussi — app en ligne"
           docker compose down
