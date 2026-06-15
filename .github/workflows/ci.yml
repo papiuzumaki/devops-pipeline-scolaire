@@ -65,8 +65,10 @@ jobs:
 
       - name: "Déploiement via Docker Compose"
         run: |
-          docker compose up -d --build
-          sleep 5
+          # Lance l'app + ses dépendances (sans Prometheus/Grafana pour aller vite)
+          docker compose up -d app
+          sleep 8
           docker compose ps
           curl -f http://localhost:3000/health
+          echo "✅ Déploiement réussi — app en ligne"
           docker compose down
